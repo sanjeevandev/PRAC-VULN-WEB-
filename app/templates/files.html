@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}Resources & Downloads — Northstar Supply Co.{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <h2>Resources & Spec Sheets</h2>
+</div>
+
+<div class="card">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Filename</th>
+          <th>Category</th>
+          <th>Size</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for f in files %}
+          <tr>
+            <td><strong>{{ f.title }}</strong></td>
+            <td><code>{{ f.filename }}</code></td>
+            <td>{{ f.category }}</td>
+            <td>{{ f.file_size }}</td>
+            <td><a class="btn btn-secondary btn-sm" href="{{ url_for('shop.download_file', filename=f.filename) }}">Download</a></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card" style="max-width:560px;">
+  <h3 style="margin-top:0;">Upload Custom Spec Sheet</h3>
+  <form method="post" enctype="multipart/form-data" class="form-grid">
+    <div class="form-group">
+      <label for="title">Document Title</label>
+      <input id="title" name="title" type="text" placeholder="Studio floor plan notes">
+    </div>
+    <div class="form-group">
+      <label for="file">Select File</label>
+      <input id="file" name="file" type="file" required>
+    </div>
+    <button class="btn btn-primary" type="submit" style="width:fit-content;">Upload File</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Order {{ order.order_ref }} — Northstar Supply Co.{% endblock %}
+
+{% block content %}
+<p style="font-size:0.88rem; margin-top:0;">
+  <a href="{{ url_for('auth.dashboard') }}">&larr; Back to Dashboard</a>
+</p>
+
+<div class="card" style="max-width:720px;">
+  <div class="section-header" style="margin-bottom:12px;">
+    <h2 style="margin:0;">Order {{ order.order_ref }}</h2>
+    <span style="color:var(--ink-muted); font-size:0.88rem;">{{ order.status }} &middot; Mode: {{ lab_mode }}</span>
+  </div>
+  <p style="margin:4px 0;"><strong>Date:</strong> {{ order.created_at }}</p>
+  <p style="margin:4px 0;"><strong>Shipping Address:</strong> {{ order.shipping_address }}</p>
+  <p style="margin:4px 0 16px;"><strong>Total:</strong> ${{ "%.2f"|format(order.total_amount) }}</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Item</th><th>Qty</th><th>Unit Price</th></tr></thead>
+      <tbody>
+        {% for item in items %}
+          <tr>
+            <td>{{ item.product_name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>${{ "%.2f"|format(item.unit_price) }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

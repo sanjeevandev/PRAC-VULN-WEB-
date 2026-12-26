@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Quick Order Check — Northstar Supply Co.{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:680px;">
+  <h2 style="margin-top:0;">Quick Order Existence Check</h2>
+  <p style="color:var(--ink-muted); font-size:0.9rem;">
+    Check whether an order reference (e.g., <code>NS-2026-1001</code>) exists in our system.
+    Only a yes/no status is returned.
+  </p>
+  <form method="get" action="{{ url_for('ch07_injection.ch07_blind_sqli.page_order_status') }}" style="display:flex; gap:10px; flex-wrap:wrap;">
+    <input type="text" name="ref" value="{{ ref }}" placeholder="NS-2026-1001" style="flex:1; min-width:220px; padding:10px 14px; border:1px solid var(--border); border-radius:8px;">
+    <button class="btn btn-primary" type="submit">Check</button>
+  </form>
+</div>
+
+{% if exists is not none %}
+  <div class="card" style="max-width:680px;">
+    {% if exists %}
+      <div class="alert alert-success" style="margin-bottom:8px;">Order found in system.</div>
+    {% else %}
+      <div class="alert alert-info" style="margin-bottom:8px;">Order reference not found.</div>
+    {% endif %}
+    <div style="font-size:0.84rem; color:var(--ink-muted);">Response time: {{ elapsed_ms }} ms &middot; Mode: {{ lab_mode }}</div>
+  </div>
+{% endif %}
+{% endblock %}

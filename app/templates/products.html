@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% from "_icons.html" import product_icon %}
+{% block title %}Catalog — Northstar Supply Co.{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <h2>Product Catalog</h2>
+  <span style="color:var(--ink-muted); font-size:0.9rem;">{{ products|length }} item{{ '' if products|length == 1 else 's' }}</span>
+</div>
+
+<div class="category-pills">
+  <a class="pill {{ 'active' if not selected_category else '' }}" href="{{ url_for('main.products') }}">All</a>
+  {% for cat in categories %}
+    <a class="pill {{ 'active' if selected_category == cat else '' }}" href="{{ url_for('main.products', category=cat) }}">{{ cat }}</a>
+  {% endfor %}
+</div>
+
+{% if db_error %}
+  <div class="alert alert-db">Database Error (Mode A): {{ db_error }}</div>
+{% endif %}
+
+{% if products %}
+  <div class="product-grid">
+    {% for product in products %}
+      <article class="product-card">
+        <div class="product-thumb">
+          {{ product_icon(product.image_key, 72) }}
+        </div>
+        <div class="product-body">
+          <div class="product-meta">{{ product.category }} &middot; {{ product.sku }}</div>
+          <h3 class="product-title">
+            <a href="{{ url_for('main.product_detail', product_id=product.id) }}">{{ product.name }}</a>
+          </h3>
+          <p class="product-desc">{{ product.short_desc }}</p>
+          <div class="product-footer">
+            <span class="price">${{ "%.2f"|format(product.price) }}</span>
+            <form method="post" action="{{ url_for('shop.cart_add') }}">
+              <input type="hidden" name="product_id" value="{{ product.id }}">
+              <input type="hidden" name="quantity" value="1">
+              <button class="btn btn-primary btn-sm" type="submit">Add to Cart</button>
+            </form>
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="card">No products matched this filter.</div>
+{% endif %}
+{% endblock %}

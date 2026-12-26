@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Northstar Supply Co.{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="utility-bar">
+    <div class="container">
+      <div>
+        <span>Local Lab Environment</span> &middot;
+        {% if lab_mode == 'vulnerable' %}
+          <span class="mode-badge vulnerable">MODE A: VULNERABLE</span>
+        {% else %}
+          <span class="mode-badge secure">MODE B: SECURE</span>
+        {% endif %}
+      </div>
+      <div class="mode-controls">
+        <a class="utility-btn" href="{{ url_for('main.lab_registry') }}" style="text-decoration:none;">
+          Chapter: {{ active_chapter }}
+        </a>
+        <form method="post" action="{{ url_for('main.switch_mode') }}" style="display:inline">
+          <input type="hidden" name="mode" value="{{ 'secure' if lab_mode == 'vulnerable' else 'vulnerable' }}">
+          <input type="hidden" name="next" value="{{ request.full_path }}">
+          <button type="submit" class="utility-btn">
+            Switch to {{ 'Mode B (Secure)' if lab_mode == 'vulnerable' else 'Mode A (Vulnerable)' }}
+          </button>
+        </form>
+        <form method="post" action="{{ url_for('main.reset_lab') }}" style="display:inline">
+          <button type="submit" class="utility-btn">Reset Data</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="{{ url_for('main.index') }}">
+        <span class="brand-mark">N</span>
+        <span>Northstar Supply Co.</span>
+      </a>
+
+      <nav class="main-nav">
+        <a href="{{ url_for('main.products') }}">Catalog</a>
+        <a href="{{ url_for('shop.order_lookup') }}">Order Status</a>
+        <a href="{{ url_for('shop.files') }}">Resources</a>
+        <a href="{{ url_for('main.feedback') }}">Reviews</a>
+        <a href="{{ url_for('main.contact') }}">Contact</a>
+        {% if current_user and current_user.role == 'admin' %}
+          <a href="{{ url_for('admin.admin_dashboard') }}">Admin</a>
+        {% endif %}
+      </nav>
+
+      <form class="header-search" method="get" action="{{ url_for('main.search') }}">
+        <input type="text" name="q" placeholder="Search workspace gear..." value="{{ request.args.get('q', '') }}">
+        <button class="btn btn-secondary btn-sm" type="submit">Search</button>
+      </form>
+
+      <div class="header-actions">
+        {% if current_user %}
+          <a href="{{ url_for('shop.cart') }}">Cart ({{ cart_count }})</a>
+          <a href="{{ url_for('auth.dashboard') }}">{{ current_user.username }}</a>
+          <a href="{{ url_for('auth.logout') }}">Sign out</a>
+        {% else %}
+          <a href="{{ url_for('auth.login') }}">Sign in</a>
+          <a class="btn btn-primary btn-sm" href="{{ url_for('auth.register') }}">Register</a>
+        {% endif %}
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="alert alert-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 Northstar Supply Co. &mdash; Synthetic local web application for authorized education.</div>
+      <div>REST API: <code>/api/health</code> &middot; <code>/api/products</code> &middot; <code>/api/products/search</code></div>
+    </div>
+  </footer>
+</body>
+</html>

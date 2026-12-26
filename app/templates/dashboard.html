@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — Northstar Supply Co.{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <h2>Welcome back, {{ current_user.full_name }}</h2>
+  <div style="display:flex; gap:10px;">
+    <a class="btn btn-secondary btn-sm" href="{{ url_for('auth.profile') }}">Edit Profile</a>
+    <a class="btn btn-primary btn-sm" href="{{ url_for('main.products') }}">Browse Catalog</a>
+  </div>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-label">Account Role</div>
+    <div class="stat-value" style="font-size:1.25rem; text-transform:capitalize;">{{ current_user.role }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Orders Placed</div>
+    <div class="stat-value">{{ orders|length }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Items in Cart</div>
+    <div class="stat-value">{{ cart_count }}</div>
+  </div>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0;">Order History</h3>
+  {% if orders %}
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Reference</th>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Shipping Address</th>
+            <th>Total</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for order in orders %}
+            <tr>
+              <td><strong>{{ order.order_ref }}</strong></td>
+              <td>{{ order.created_at }}</td>
+              <td>{{ order.status }}</td>
+              <td>{{ order.shipping_address }}</td>
+              <td>${{ "%.2f"|format(order.total_amount) }}</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  {% else %}
+    <p style="color:var(--ink-muted);">You have not placed any orders yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

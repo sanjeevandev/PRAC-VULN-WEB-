@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Account Security — Northstar Supply Co.{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:600px;">
+  <h2 style="margin-top:0;">Account Security Preferences</h2>
+  <p style="color:var(--ink-muted); font-size:0.9rem;">
+    Manage framing protection and sensitive account actions. Current mode: <strong>{{ lab_mode }}</strong>.
+  </p>
+  <div class="alert {{ 'alert-success' if lab_mode == 'secure' else 'alert-info' }}">
+    {% if lab_mode == 'secure' %}
+      Framing blocked: <code>X-Frame-Options: DENY</code> and <code>Content-Security-Policy: frame-ancestors 'none'</code>.
+    {% else %}
+      Framing unprotected: missing <code>X-Frame-Options</code> and <code>frame-ancestors</code> headers.
+    {% endif %}
+  </div>
+  <button class="btn btn-primary" type="button">Deactivate Account (Demo Button)</button>
+</div>
+{% endblock %}

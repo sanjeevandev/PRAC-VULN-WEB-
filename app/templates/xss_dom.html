@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Order Gift Note Preview — Northstar Supply Co.{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:720px;">
+  <h2 style="margin-top:0;">Gift Note Live Preview (DOM Context)</h2>
+  <p style="color:var(--ink-muted); font-size:0.9rem;">
+    Reads the <code>note</code> query parameter or URL fragment (<code>#...</code>) in client-side JavaScript.
+  </p>
+  <form method="get" action="{{ url_for('ch08_xss.dom_xss') }}" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
+    <input type="text" name="note" value="{{ request.args.get('note', '') }}" placeholder="Happy Desk Upgrade!" style="flex:1; min-width:220px; padding:10px 14px; border:1px solid var(--border); border-radius:8px;">
+    <button class="btn btn-primary" type="submit">Update Preview</button>
+  </form>
+  <div style="padding:16px; border:1px solid var(--border); border-radius:8px; background:var(--surface-alt);">
+    <div style="font-size:0.8rem; color:var(--ink-muted); margin-bottom:6px;">Live Preview (Mode: {{ lab_mode }}):</div>
+    <div id="dom-preview" data-mode="{{ lab_mode }}">No note provided.</div>
+  </div>
+</div>
+
+<script src="{{ url_for('static', filename='js/dom_preview.js') }}"></script>
+{% endblock %}

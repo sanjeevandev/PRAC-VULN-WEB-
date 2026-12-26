@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Product Note Preview — Northstar Supply Co.{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:720px;">
+  <h2 style="margin-top:0;">Quick Search Note Preview (Reflected Context)</h2>
+  <form method="get" action="{{ url_for('ch08_xss.reflected_xss') }}" style="display:flex; gap:10px; flex-wrap:wrap;">
+    <input type="text" name="q" value="{{ query }}" placeholder="Enter a search label..." style="flex:1; min-width:220px; padding:10px 14px; border:1px solid var(--border); border-radius:8px;">
+    <button class="btn btn-primary" type="submit">Preview</button>
+  </form>
+</div>
+
+{% if query %}
+  <div class="card" style="max-width:720px;">
+    <div style="font-size:0.84rem; color:var(--ink-muted); margin-bottom:8px;">
+      Rendered label (Mode: {{ lab_mode }}):
+    </div>
+    <div id="reflected-output">{{ rendered_query }}</div>
+  </div>
+{% endif %}
+{% endblock %}

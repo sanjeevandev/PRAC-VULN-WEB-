@@ -1,0 +1,37 @@
+services:
+  northstar-lab:
+    build: .
+    container_name: northstar-vuln-lab
+    restart: unless-stopped
+    environment:
+      - LAB_HOST=0.0.0.0
+      - LAB_PORT=8080
+      - LAB_MODE=${LAB_MODE:-vulnerable}
+      - LAB_SECRET_KEY=${LAB_SECRET_KEY:-northstar-local-lab-session-key-change-me}
+      - LAB_DB_PATH=/app/data/store.db
+    ports:
+      # Bound to loopback by default for safety.
+      # For a private Kali host-only lab network, set LAB_BIND_IP in .env to that private interface IP.
+      - "${LAB_BIND_IP:-127.0.0.1}:${LAB_PORT:-8080}:8080"
+    volumes:
+      - lab_data:/app/data
+      - lab_uploads:/app/uploads
+    networks:
+      - lab_net
+    read_only: false
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+networks:
+  lab_net:
+    name: northstar_isolated_lab
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.28.0.0/24
+
+volumes:
+  lab_data:
+  lab_uploads:

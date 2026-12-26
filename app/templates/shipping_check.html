@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Shipping Status Check — Northstar Supply Co.{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:720px;">
+  <h2 style="margin-top:0;">Carrier Tracking Check</h2>
+  <p style="color:var(--ink-muted); font-size:0.9rem;">
+    <strong>Controlled Lab Simulation:</strong> This tool simulates command-line carrier lookups
+    without executing any real operating-system commands. Try a tracking code like <code>NS-TRK-1001</code>.
+  </p>
+  <form method="post" class="form-grid">
+    <div class="form-group">
+      <label for="tracking_code">Tracking Code</label>
+      <input id="tracking_code" name="tracking_code" type="text" value="{{ tracking_code }}" placeholder="NS-TRK-1001" required>
+    </div>
+    <button class="btn btn-primary" type="submit" style="width:fit-content;">Check Carrier</button>
+  </form>
+</div>
+
+{% if result %}
+  <div class="card" style="max-width:720px;">
+    {% if result.error %}
+      <div class="alert alert-error">{{ result.message or result.error }}</div>
+    {% else %}
+      <div style="font-size:0.84rem; color:var(--ink-muted); margin-bottom:8px;">
+        Simulated command: <code>{{ result.command }}</code> &middot; Mode: {{ result.mode }}
+      </div>
+      <pre style="background:var(--surface-alt); padding:14px; border-radius:8px; overflow-x:auto; font-size:0.86rem; margin:0;">{{ result.output }}</pre>
+    {% endif %}
+  </div>
+{% endif %}
+{% endblock %}

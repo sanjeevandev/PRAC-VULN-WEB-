@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Contact Us — Northstar Supply Co.{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:620px;">
+  <h2 style="margin-top:0;">Contact Support</h2>
+  <p style="color:var(--ink-muted); font-size:0.9rem;">Questions about bulk studio orders, shipping, or hardware specs? Send us a note.</p>
+  <form method="post" class="form-grid">
+    <div class="form-group">
+      <label for="name">Your Name</label>
+      <input id="name" name="name" type="text" required>
+    </div>
+    <div class="form-group">
+      <label for="email">Email Address</label>
+      <input id="email" name="email" type="email" required>
+    </div>
+    <div class="form-group">
+      <label for="subject">Subject</label>
+      <input id="subject" name="subject" type="text" required>
+    </div>
+    <div class="form-group">
+      <label for="message">Message</label>
+      <textarea id="message" name="message" required></textarea>
+    </div>
+    <button class="btn btn-primary" type="submit" style="width:fit-content;">Send Message</button>
+  </form>
+</div>
+{% endblock %}

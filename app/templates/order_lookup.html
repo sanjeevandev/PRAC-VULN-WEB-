@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Order Status — Northstar Supply Co.{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:720px;">
+  <h2 style="margin-top:0;">Track an Order</h2>
+  <p style="color:var(--ink-muted); font-size:0.9rem;">
+    Enter your order reference (e.g., <code>NS-2026-1001</code>) to check fulfillment status.
+  </p>
+  <form method="get" action="{{ url_for('shop.order_lookup') }}" style="display:flex; gap:10px; flex-wrap:wrap;">
+    <input type="text" name="ref" value="{{ ref }}" placeholder="NS-2026-1001" style="flex:1; min-width:220px; padding:10px 14px; border:1px solid var(--border); border-radius:8px;">
+    <button class="btn btn-primary" type="submit">Look Up</button>
+  </form>
+</div>
+
+{% if db_error %}
+  <div class="alert alert-db" style="max-width:720px;">Database Error (Mode A): {{ db_error }}</div>
+{% endif %}
+
+{% if ref %}
+  <div class="card" style="max-width:720px;">
+    {% if orders %}
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Reference</th>
+              <th>Status</th>
+              <th>Total</th>
+              <th>Shipping Address</th>
+              <th>Date</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for order in orders %}
+              <tr>
+                <td><strong>{{ order.order_ref }}</strong></td>
+                <td>{{ order.status }}</td>
+                <td>{{ order.total_amount }}</td>
+                <td>{{ order.shipping_address }}</td>
+                <td>{{ order.created_at }}</td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% else %}
+      <p style="color:var(--ink-muted); margin:0;">No order found matching &ldquo;{{ ref }}&rdquo;.</p>
+    {% endif %}
+  </div>
+{% endif %}
+{% endblock %}

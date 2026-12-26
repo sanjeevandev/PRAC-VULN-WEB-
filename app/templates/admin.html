@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard — Northstar Supply Co.{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <h2>Store Administration</h2>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-label">Users</div>
+    <div class="stat-value">{{ stats.users }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Products</div>
+    <div class="stat-value">{{ stats.products }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Orders</div>
+    <div class="stat-value">{{ stats.orders }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Revenue (Simulated)</div>
+    <div class="stat-value">${{ "%.0f"|format(stats.revenue) }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Messages</div>
+    <div class="stat-value">{{ stats.messages }}</div>
+  </div>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0;">Registered Accounts</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>ID</th><th>Username</th><th>Full Name</th><th>Email</th><th>Role</th><th>Created</th></tr>
+      </thead>
+      <tbody>
+        {% for u in users %}
+          <tr>
+            <td>{{ u.id }}</td>
+            <td>{{ u.username }}</td>
+            <td>{{ u.full_name }}</td>
+            <td>{{ u.email }}</td>
+            <td>{{ u.role }}</td>
+            <td>{{ u.created_at }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0;">Recent Orders</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>Ref</th><th>Customer</th><th>Total</th><th>Status</th><th>Date</th></tr>
+      </thead>
+      <tbody>
+        {% for o in orders %}
+          <tr>
+            <td><strong>{{ o.order_ref }}</strong></td>
+            <td>{{ o.email }}</td>
+            <td>${{ "%.2f"|format(o.total_amount) }}</td>
+            <td>{{ o.status }}</td>
+            <td>{{ o.created_at }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0;">Contact Messages</h3>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr><th>From</th><th>Email</th><th>Subject</th><th>Message</th></tr>
+      </thead>
+      <tbody>
+        {% for m in messages %}
+          <tr>
+            <td>{{ m.name }}</td>
+            <td>{{ m.email }}</td>
+            <td>{{ m.subject }}</td>
+            <td>{{ m.message }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Admin Reports — Northstar Supply Co.{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <h2>Operations Summary Report</h2>
+  <span style="color:var(--ink-muted); font-size:0.88rem;">Mode: {{ lab_mode }}</span>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-label">Total Users</div>
+    <div class="stat-value">{{ metrics.total_users }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Total Orders</div>
+    <div class="stat-value">{{ metrics.total_orders }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Simulated Revenue</div>
+    <div class="stat-value">${{ "%.2f"|format(metrics.total_revenue) }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Messages</div>
+    <div class="stat-value">{{ metrics.total_messages }}</div>
+  </div>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0;">Accounts Directory</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>ID</th><th>Username</th><th>Email</th><th>Role</th></tr></thead>
+      <tbody>
+        {% for u in users %}
+          <tr>
+            <td>{{ u.id }}</td>
+            <td>{{ u.username }}</td>
+            <td>{{ u.email }}</td>
+            <td>{{ u.role }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+{% from "_icons.html" import product_icon %}
+{% block title %}{{ product.name }} — Northstar Supply Co.{% endblock %}
+
+{% block content %}
+<p style="font-size:0.88rem; margin-top:0;">
+  <a href="{{ url_for('main.products') }}">&larr; Back to Catalog</a>
+</p>
+
+<div class="detail-grid" style="margin-bottom:34px;">
+  <div class="detail-visual">
+    {{ product_icon(product.image_key, 150) }}
+  </div>
+  <div class="card" style="margin-bottom:0;">
+    <div class="product-meta">{{ product.category }} &middot; {{ product.sku }}</div>
+    <h1 style="margin:4px 0 10px; font-size:1.85rem;">{{ product.name }}</h1>
+    <div class="price" style="font-size:1.4rem; margin-bottom:14px;">${{ "%.2f"|format(product.price) }}</div>
+    <p>{{ product.description }}</p>
+    <p style="color:var(--ink-muted); font-size:0.88rem;"><strong>Specs:</strong> {{ product.specs }}</p>
+    <p style="color:var(--ink-muted); font-size:0.88rem;"><strong>In stock:</strong> {{ product.stock }} units &middot; <strong>Rating:</strong> {{ product.rating }}/5</p>
+
+    <form method="post" action="{{ url_for('shop.cart_add') }}" style="display:flex; gap:10px; align-items:center; margin-top:18px;">
+      <input type="hidden" name="product_id" value="{{ product.id }}">
+      <input type="number" name="quantity" value="1" min="1" max="20" style="width:76px; padding:8px; border:1px solid var(--border); border-radius:8px;">
+      <button class="btn btn-primary" type="submit">Add to Cart</button>
+    </form>
+  </div>
+</div>
+
+<div class="card">
+  <h2 style="margin-top:0; font-size:1.25rem;">Customer Reviews ({{ reviews|length }})</h2>
+  {% if reviews %}
+    {% for review in reviews %}
+      <div style="border-bottom:1px solid var(--border); padding:12px 0;">
+        <div style="display:flex; justify-content:space-between; font-size:0.88rem;">
+          <strong>{{ review.author_name }} &middot; {{ review.rating }}/5</strong>
+          <span style="color:var(--ink-muted);">{{ review.created_at }}</span>
+        </div>
+        <p style="margin:6px 0 0;">{{ review.comment }}</p>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p style="color:var(--ink-muted);">No reviews yet. Be the first to share your thoughts.</p>
+  {% endif %}
+
+  <form method="post" class="form-grid" style="margin-top:20px; max-width:540px;">
+    <h3 style="margin:0; font-size:1rem;">Leave a Review</h3>
+    <div class="form-group">
+      <label for="author_name">Name</label>
+      <input id="author_name" name="author_name" type="text" placeholder="Your name">
+    </div>
+    <div class="form-group">
+      <label for="rating">Rating</label>
+      <select id="rating" name="rating">
+        <option value="5">5 — Excellent</option>
+        <option value="4">4 — Good</option>
+        <option value="3">3 — Fair</option>
+        <option value="2">2 — Poor</option>
+        <option value="1">1 — Disappointed</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label for="comment">Comment</label>
+      <textarea id="comment" name="comment" required placeholder="Share your experience with this item..."></textarea>
+    </div>
+    <button class="btn btn-primary" type="submit" style="width:fit-content;">Post Review</button>
+  </form>
+</div>
+{% endblock %}

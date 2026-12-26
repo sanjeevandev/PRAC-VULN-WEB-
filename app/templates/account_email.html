@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Update Email — Northstar Supply Co.{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:540px;">
+  <h2 style="margin-top:0;">Update Account Email</h2>
+  <p style="color:var(--ink-muted); font-size:0.9rem;">
+    Current email: <strong>{{ user.email }}</strong> &middot; Mode: {{ lab_mode }}
+  </p>
+  <form method="post" class="form-grid">
+    {% if lab_mode == 'secure' %}
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    {% endif %}
+    <div class="form-group">
+      <label for="email">New Email Address</label>
+      <input id="email" name="email" type="email" required placeholder="updated@northstar.local">
+    </div>
+    <button class="btn btn-primary" type="submit" style="width:fit-content;">Update Email</button>
+  </form>
+</div>
+{% endblock %}

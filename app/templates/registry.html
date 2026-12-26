@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+{% block title %}Chapter &amp; Vulnerability Registry — Northstar Supply Co.{% endblock %}
+
+{% block content %}
+<div class="section-header">
+  <h2>Chapter &amp; Vulnerability Registry</h2>
+  <span style="color:var(--ink-muted); font-size:0.9rem;">
+    {{ summary.total_chapters }} chapters &middot; {{ summary.total_entries }} entries
+  </span>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-label">Implemented</div>
+    <div class="stat-value">{{ summary.implementation.implemented }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Partial</div>
+    <div class="stat-value">{{ summary.implementation.partial }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Planned</div>
+    <div class="stat-value">{{ summary.implementation.planned }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Verified</div>
+    <div class="stat-value">{{ summary.verification.verified }}</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-label">Unverified</div>
+    <div class="stat-value">{{ summary.verification.unverified }}</div>
+  </div>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0;">Active Learning Chapter</h3>
+  <p style="color:var(--ink-muted); font-size:0.9rem; margin-top:-6px;">
+    Highlighting a chapter sets the current focus only. It does <strong>not</strong> hide already-implemented
+    modules or mark planned chapters as complete.
+  </p>
+  <form method="post" action="{{ url_for('main.switch_chapter') }}" style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+    <input type="hidden" name="next" value="{{ url_for('main.lab_registry') }}">
+    <select name="chapter_id" style="padding:9px 12px; border:1px solid var(--border); border-radius:8px; min-width:260px;">
+      {% for cid in chapter_ids %}
+        <option value="{{ cid }}" {{ 'selected' if cid == active_chapter else '' }}>{{ cid }}</option>
+      {% endfor %}
+    </select>
+    <button class="btn btn-primary btn-sm" type="submit">Set Active Chapter</button>
+  </form>
+</div>
+
+<div class="card">
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Chapter</th>
+          <th>Vulnerability / Topic</th>
+          <th>Module</th>
+          <th>Endpoints</th>
+          <th>Impl</th>
+          <th>Verified</th>
+          <th>Secure (Mode B)</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for entry in entries %}
+          <tr {% if entry.chapter_id == active_chapter %}style="background:var(--accent-soft);"{% endif %}>
+            <td><code>{{ entry.chapter_id }}</code></td>
+            <td>
+              <strong>{{ entry.name }}</strong>
+              {% if entry.subtopic %}
+                <div style="font-size:0.8rem; color:var(--ink-muted);">{{ entry.subtopic }}</div>
+              {% endif %}
+            </td>
+            <td><code>{{ entry.module_location }}</code></td>
+            <td style="font-size:0.82rem;"><code>{{ entry.endpoint }}</code></td>
+            <td>{{ entry.implementation_status }}</td>
+            <td>{{ entry.verification_status }}</td>
+            <td>{{ entry.secure_status }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

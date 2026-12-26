@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block title %}Community Notes — Northstar Supply Co.{% endblock %}
+
+{% block content %}
+<div class="detail-grid">
+  <div class="card">
+    <h2 style="margin-top:0;">Post a Community Note (Stored Context)</h2>
+    <form method="post" class="form-grid">
+      <div class="form-group">
+        <label for="author_name">Name</label>
+        <input id="author_name" name="author_name" type="text" placeholder="Alex Rivera">
+      </div>
+      <div class="form-group">
+        <label for="body">Note</label>
+        <textarea id="body" name="body" required placeholder="Share a workspace setup note..."></textarea>
+      </div>
+      <button class="btn btn-primary" type="submit" style="width:fit-content;">Save Note</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">Saved Notes (Mode: {{ lab_mode }})</h3>
+    {% if comments %}
+      {% for comment in comments %}
+        <div class="stored-comment" style="border-bottom:1px solid var(--border); padding:12px 0;">
+          <div style="font-size:0.85rem; color:var(--ink-muted);">
+            <strong>{{ comment.author_name }}</strong> &middot; {{ comment.created_at }}
+          </div>
+          <div class="stored-comment-body" style="margin-top:6px;">{{ comment.body }}</div>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p style="color:var(--ink-muted);">No community notes posted yet.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

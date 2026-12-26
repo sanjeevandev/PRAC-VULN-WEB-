@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Sign In — Northstar Supply Co.{% endblock %}
+
+{% block content %}
+<div class="card auth-box">
+  <h2 style="margin-top:0;">Sign In</h2>
+  <p style="color:var(--ink-muted); font-size:0.9rem; margin-top:-6px;">
+    Access your orders, saved addresses, and shopping cart.
+  </p>
+
+  {% if db_error %}
+    <div class="alert alert-db">Database Error (Mode A): {{ db_error }}</div>
+  {% endif %}
+
+  <form method="post" class="form-grid">
+    <div class="form-group">
+      <label for="email">Email Address</label>
+      <input id="email" name="email" type="text" required placeholder="alex@northstar.local">
+    </div>
+    <div class="form-group">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" required placeholder="Enter password">
+    </div>
+    <button class="btn btn-primary" type="submit">Sign In</button>
+  </form>
+
+  <p style="font-size:0.86rem; color:var(--ink-muted); margin-bottom:0; margin-top:16px;">
+    New to Northstar? <a href="{{ url_for('auth.register') }}">Create an account</a>
+  </p>
+</div>
+{% endblock %}

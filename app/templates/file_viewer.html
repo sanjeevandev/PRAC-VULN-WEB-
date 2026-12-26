@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Document Viewer — Northstar Supply Co.{% endblock %}
+
+{% block content %}
+<div class="card" style="max-width:720px;">
+  <h2 style="margin-top:0;">Document Viewer</h2>
+  <p style="color:var(--ink-muted); font-size:0.9rem;">
+    <strong>Synthetic Virtual Filesystem:</strong> Reads in-memory sample documents only (never host files).
+  </p>
+  <div class="category-pills" style="margin-bottom:16px;">
+    {% for f in public_files %}
+      <a class="pill" href="{{ url_for('ch10_file_handling.ch10_traversal.page_file_viewer', name=f) }}">{{ f }}</a>
+    {% endfor %}
+  </div>
+  <form method="get" action="{{ url_for('ch10_file_handling.ch10_traversal.page_file_viewer') }}" style="display:flex; gap:10px; flex-wrap:wrap;">
+    <input type="text" name="name" value="{{ name }}" placeholder="catalog-2026.txt" style="flex:1; min-width:220px; padding:10px 14px; border:1px solid var(--border); border-radius:8px;">
+    <button class="btn btn-primary" type="submit">Open</button>
+  </form>
+</div>
+
+{% if result %}
+  <div class="card" style="max-width:720px;">
+    {% if result.error %}
+      <div class="alert alert-error">{{ result.message or result.error }}</div>
+    {% else %}
+      <div style="font-size:0.84rem; color:var(--ink-muted); margin-bottom:8px;">
+        Virtual path: <code>{{ result.path }}</code> &middot; Mode: {{ result.mode }}
+      </div>
+      <pre style="background:var(--surface-alt); padding:14px; border-radius:8px; overflow-x:auto; font-size:0.86rem; margin:0;">{{ result.content }}</pre>
+    {% endif %}
+  </div>
+{% endif %}
+{% endblock %}
